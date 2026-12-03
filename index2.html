@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antique Typewriter A4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e9d8ad;--ink:#352b20}*{box-sizing:border-box}
+body{margin:0;padding:22px 12px 40px;background:#34312b;color:#eee5d2;font-family:system-ui,sans-serif}
+.toolbar{max-width:900px;margin:0 auto 13px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+button{border:1px solid #786b54;border-radius:7px;padding:11px 16px;background:#d7c49a;color:#30291f;font-weight:650;cursor:pointer}
+button.secondary{background:#51493c;color:#f4ead4}
+.hint{text-align:center;color:#d0c4ac;font-size:12px;margin:0 auto 16px;line-height:1.5}
+.paper{position:relative;isolation:isolate;width:210mm;height:297mm;margin:0 auto;padding:20mm 19mm 18mm 23mm;color:var(--ink);background:radial-gradient(ellipse at 17% 12%,#fff7d044 0 1%,transparent 40%),radial-gradient(ellipse at 85% 80%,#9c75401c 0 2%,transparent 43%),repeating-linear-gradient(0deg,#7d5e2a08 0 1px,transparent 1px 4px),var(--paper);box-shadow:0 12px 38px #0008;border:1px solid #c3ad7e}
+.paper:before{content:"";position:absolute;z-index:-1;left:15mm;top:0;bottom:0;border-left:1px solid #a66d57;opacity:.48}
+.paper:after{content:"";position:absolute;z-index:-1;inset:7mm;border:1px solid #9d835b;opacity:.22;pointer-events:none}
+.topline{display:flex;justify-content:space-between;margin-bottom:12mm;color:#695640;font:12px "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
+#heading{margin:0 0 8mm;min-height:12mm;outline:none;color:#453625;font:700 24px/1.3 "Courier Prime","Courier New",monospace;text-transform:uppercase}
+#notes{min-height:232mm;padding-left:2mm;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:400 15px/1.85 "Courier Prime","Courier New",monospace}
+#notes:empty:before{content:"Begin typing...";color:#8d7958;opacity:.72}
+.footer{position:absolute;bottom:9mm;right:14mm;color:#806b4b;font:10px "Courier Prime","Courier New",monospace;letter-spacing:.12em}
+@media(max-width:800px){body{padding:12px 6px 24px}.paper{width:100%;height:auto;min-height:900px;padding:34px 22px 52px 38px}.paper:before{left:25px}.topline{margin-bottom:42px;font-size:10px}#heading{font-size:20px}#notes{min-height:70vh;font-size:14px;line-height:1.8}}
+@page{size:A4;margin:0}
+@media print{html,body{width:210mm;height:297mm;margin:0!important;padding:0!important;background:var(--paper)!important}.toolbar,.hint{display:none!important}.paper{width:210mm!important;height:297mm!important;min-height:297mm!important;margin:0!important;padding:20mm 19mm 18mm 23mm!important;box-shadow:none!important;border:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:radial-gradient(ellipse at 17% 12%,#fff7d044 0 1%,transparent 40%),radial-gradient(ellipse at 85% 80%,#9c75401c 0 2%,transparent 43%),repeating-linear-gradient(0deg,#7d5e2a08 0 1px,transparent 1px 4px),var(--paper)!important}#notes{min-height:232mm;font-size:15px}}
+</style></head><body>
+<div class="toolbar"><button onclick="saveNotes()">Save</button><button class="secondary" onclick="loadNotes()">Load saved</button><button onclick="exportPDF()">Export A4 PDF</button><button class="secondary" onclick="clearNotes()">Clear page</button></div>
+<p class="hint">Antique paper • classic typewriter lettering • autosaves in this browser<br>PDF: choose “Save as PDF” and enable “Background graphics”.</p>
+<main class="paper"><div class="topline"><span>Private Manuscript</span><span>Page No. 01</span></div>
+<h1 id="heading" contenteditable="true" spellcheck="false">Untitled Document</h1>
+<div id="notes" contenteditable="true" spellcheck="false"></div><div class="footer">— END OF PAGE —</div></main>
+<script>
+const KEY="antiqueTypewriterA4_v1",heading=document.getElementById("heading"),notes=document.getElementById("notes");
+function data(){return{heading:heading.innerText,notes:notes.innerText}}
+function saveNotes(show=true){try{localStorage.setItem(KEY,JSON.stringify(data()));if(show)alert("Saved on this device.")}catch(e){alert("Could not save. Browser storage may be disabled or full.")}}
+function loadNotes(){let s=localStorage.getItem(KEY);if(!s)return;try{let d=JSON.parse(s);heading.innerText=d.heading||"Untitled Document";notes.innerText=d.notes||""}catch(e){alert("Saved notes could not be opened.")}}
+function clearNotes(){if(confirm("Clear this page and remove its saved copy?")){heading.innerText="Untitled Document";notes.innerText="";localStorage.removeItem(KEY)}}
+function exportPDF(){saveNotes(false);window.print()}
+let timer;document.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>saveNotes(false),400)});loadNotes();
+</script></body></html>
